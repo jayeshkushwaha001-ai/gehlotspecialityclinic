@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const mobileDrawer = document.getElementById("mobileDrawer");
 
     const toggleDrawer = (open) => {
+        if (!mobileDrawer) return;
         if (open) {
             mobileDrawer.classList.add("active");
             pushStateForBackHandler("drawer");
@@ -76,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 4. Form Submission & Structured WhatsApp Redirect
+    // 4. Form Submission & Structured WhatsApp Redirect (Works for both Gynae & Urology)
     const appointmentForm = document.getElementById("appointmentForm");
     if (appointmentForm) {
         appointmentForm.addEventListener("submit", (e) => {
@@ -84,19 +85,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const name = document.getElementById("pName").value.trim();
             const phone = document.getElementById("pPhone").value.trim();
-            const ageGender = document.getElementById("pAgeGender").value.trim();
+            const ageInput = document.getElementById("pAgeGender") || document.getElementById("pAge");
+            const ageGender = ageInput ? ageInput.value.trim() : "Not specified";
             const concern = document.getElementById("pConcern").value.trim();
             const slot = document.getElementById("pSlot").value.trim() || "Not specified";
 
+            const path = window.location.pathname.toLowerCase();
+            const isUrology = path.includes("urology") || path.includes("kidney-stone") || path.includes("prostate");
+            const doctorName = isUrology ? "Dr. Himanshu Gehlot" : "Dr. Pooja Gehlot";
+
             const message = `*NEW APPOINTMENT BOOKING REQUEST*\n` +
                 `-----------------------------------\n` +
-                `👤 *Patient Name:* ${name}\n` +
-                `📞 *Phone Number:* ${phone}\n` +
-                `📋 *Age:* ${ageGender}\n` +
-                `🩺 *Concern/Treatment:* ${concern}\n` +
-                `⏰ *Preferred Slot:* ${slot}\n` +
+                `*Patient Name:* ${name}\n` +
+                `*Phone Number:* ${phone}\n` +
+                `*Age / Gender:* ${ageGender}\n` +
+                `*Concern / Treatment:* ${concern}\n` +
+                `*Preferred Slot:* ${slot}\n` +
                 `-----------------------------------\n` +
-                `Please confirm my consultation booking slot with Dr. Pooja Gehlot.`;
+                `Please confirm my consultation booking slot with ${doctorName}.`;
 
             const clinicPhoneNumber = "916377720147";
             window.open(`https://wa.me/${clinicPhoneNumber}?text=${encodeURIComponent(message)}`, "_blank");
@@ -120,10 +126,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // 6. Typewriter Effect IntersectionObserver
+    // 6. SEO-Safe Typewriter Effect IntersectionObserver
     const typewriterTargets = document.querySelectorAll(".tw-target");
 
-    const typeWriter = (element, text, speed = 40) => {
+    const typeWriter = (element, text, speed = 35) => {
         let i = 0;
         element.textContent = "";
         const timer = setInterval(() => {
@@ -141,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const target = entry.target;
-                const fullText = target.getAttribute("data-text");
+                const fullText = target.getAttribute("data-text") || target.textContent.trim();
                 if (fullText) {
                     typeWriter(target, fullText);
                 }
