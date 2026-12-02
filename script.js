@@ -257,8 +257,38 @@ document.addEventListener("DOMContentLoaded", function () {
     const sendBtn = document.getElementById("aiSendBtn");
     const userInput = document.getElementById("aiUserInput");
 
-    launcher.addEventListener("click", () => chatBox.classList.toggle("open"));
-    closeBtn.addEventListener("click", () => chatBox.classList.remove("open"));
+  // Open / Close AI Chat with Mobile Back Button Support
+    function openAiChat() {
+        if (!chatBox.classList.contains("open")) {
+            chatBox.classList.add("open");
+            history.pushState({ aiChatOpen: true }, "");
+        }
+    }
+
+    function closeAiChat(fromPopState = false) {
+        if (chatBox.classList.contains("open")) {
+            chatBox.classList.remove("open");
+            if (!fromPopState && history.state && history.state.aiChatOpen) {
+                history.back();
+            }
+        }
+    }
+
+    launcher.addEventListener("click", () => {
+        if (chatBox.classList.contains("open")) {
+            closeAiChat(false);
+        } else {
+            openAiChat();
+        }
+    });
+
+    closeBtn.addEventListener("click", () => closeAiChat(false));
+
+    window.addEventListener("popstate", () => {
+        if (chatBox.classList.contains("open")) {
+            closeAiChat(true);
+        }
+    });
 
     sendBtn.addEventListener("click", () => handleUserQuery());
     userInput.addEventListener("keypress", (e) => {
@@ -456,3 +486,4 @@ function handleUserQuery() {
     input.value = "";
     setTimeout(() => appendAiMessage(getAiResponse(text), false), 350);
 }
+
