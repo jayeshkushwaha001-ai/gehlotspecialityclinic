@@ -1420,3 +1420,47 @@ body {
     font-weight: 700;
     cursor: pointer;
 }
+
+/* Mobile Responsive Diet Chart Fix */
+@media (max-width: 768px) {
+    .diet-section .section-title {
+        font-size: 1.35rem !important;
+        line-height: 1.3;
+    }
+    .diet-title {
+        font-size: 0.98rem !important;
+        line-height: 1.35;
+    }
+    .diet-card .card-header {
+        padding: 12px 14px !important;
+    }
+    .diet-table {
+        font-size: 0.78rem !important;
+        line-height: 1.4;
+        table-layout: fixed;
+        width: 100%;
+    }
+    .diet-table th,
+    .diet-table td {
+        padding: 8px 6px !important;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal !important;
+        vertical-align: top;
+    }
+    .diet-table th:first-child,
+    .diet-table td:first-child {
+        width: 24%;
+    }
+    .diet-table th:nth-child(2),
+    .diet-table td:nth-child(2),
+    .diet-table th:nth-child(3),
+    .diet-table td:nth-child(3) {
+        width: 38%;
+    }
+    .diet-table small {
+        font-size: 0.72rem !important;
+        display: block;
+        margin-top: 3px;
+    }
+}
